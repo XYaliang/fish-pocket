@@ -1,0 +1,16 @@
+name: xcode probe
+on:
+  workflow_dispatch:
+jobs:
+  p:
+    runs-on: macos-15
+    steps:
+      - name: Show toolchain
+        run: |
+          sw_vers
+          echo "--- xcodebuild -version ---"
+          xcodebuild -version
+          echo "--- installed Xcodes ---"
+          ls -1 /Applications | grep -i '^Xcode' || true
+          echo "--- SDKs ---"
+          xcodebuild -showsdks 2>/dev/null | grep -i ios || true
